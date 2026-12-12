@@ -3,14 +3,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
 <meta name="theme-color" content="#F8F4EC">
-<meta name="description" content="Mayur and Rucha Wedding Invitation">
-<title>Mayur &amp; Rucha — Digital Wedding Invitation</title>
-
-<!-- Preload only first-screen images -->
-<link rel="preload" as="image" href="BG.png">
-<link rel="preload" as="image" href="couple%20photo.png" fetchpriority="high">
+<meta name="description" content="Join us in celebrating the wedding of Mayur and Rucha on 3 January 2027.">
+<title>Mayur & Rucha — Wedding Invitation</title>
 
 <!-- Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,15 +15,14 @@
 
 <style>
 :root {
-  --bg-outer:#EAE1D0;
-  --bg-cream:#F8F4EC;
-  --text-charcoal:#2B2824;
-  --text-muted:#554D42;
-  --gold-primary:#9E7B3B;
+  --cream:#F8F4EC;
+  --outer:#EAE1D0;
+  --charcoal:#2B2824;
+  --muted:#554D42;
+  --gold:#9E7B3B;
   --gold-dark:#7D5F28;
-  --gold-light:#C6A769;
-  --navy-accent:#1E3250;
-  --frame-max-w:460px;
+  --navy:#1E3250;
+  --max:460px;
 }
 
 * {
@@ -39,13 +34,13 @@
 
 html {
   scroll-behavior:smooth;
-  background:var(--bg-outer);
+  background:var(--outer);
 }
 
 body {
   font-family:'Cormorant Garamond',Georgia,serif;
-  color:var(--text-charcoal);
-  background:var(--bg-outer);
+  color:var(--charcoal);
+  background:var(--outer);
   min-height:100vh;
   overflow-x:hidden;
   line-height:1.5;
@@ -58,23 +53,23 @@ body {
   inset:0;
   margin:auto;
   width:100%;
-  max-width:var(--frame-max-w);
+  max-width:var(--max);
   height:100vh;
   height:100dvh;
   z-index:0;
   pointer-events:none;
-  background:var(--bg-cream) url("BG.png") center/cover no-repeat;
+  background:var(--cream) url('BG.png') center center/cover no-repeat;
   box-shadow:0 0 60px rgba(43,40,36,.18);
 }
 
-/* MAIN CONTAINER */
+/* MAIN CONTENT */
 
 .scroll-container {
   position:relative;
   z-index:1;
   width:100%;
-  max-width:var(--frame-max-w);
-  margin:0 auto;
+  max-width:var(--max);
+  margin:auto;
   padding:clamp(135px,19vh,170px) 20px clamp(135px,19vh,180px);
   display:flex;
   flex-direction:column;
@@ -88,13 +83,13 @@ body {
   border-radius:36px;
   background:radial-gradient(
     ellipse at center,
-    rgba(248,244,236,.86) 0%,
-    rgba(248,244,236,.45) 68%,
+    rgba(248,244,236,.88) 0%,
+    rgba(248,244,236,.50) 68%,
     transparent 100%
   );
   opacity:0;
   transform:translateY(20px);
-  transition:opacity .55s ease,transform .55s ease;
+  transition:opacity .65s ease,transform .65s ease;
 }
 
 .float-section.is-visible {
@@ -102,27 +97,10 @@ body {
   transform:translateY(0);
 }
 
-/* HERO */
-
-.hero-section {
-  min-height:calc(100vh - 170px);
-  min-height:calc(100dvh - 170px);
-  display:flex;
-  flex-direction:column;
-  justify-content:flex-start;
-  align-items:center;
-  padding-top:8px;
-  padding-bottom:12px;
-  background:radial-gradient(
-    ellipse at top center,
-    rgba(248,244,236,.85),
-    rgba(248,244,236,.4) 55%,
-    transparent
-  );
-}
+/* TYPOGRAPHY */
 
 .eyebrow {
-  font-family:Montserrat,sans-serif;
+  font-family:'Montserrat',sans-serif;
   font-size:11px;
   font-weight:600;
   letter-spacing:2.8px;
@@ -132,130 +110,29 @@ body {
 }
 
 .script-hero {
-  position:relative;
-  z-index:2;
   font-family:'Great Vibes',cursive;
   font-size:clamp(72px,19vw,92px);
   font-weight:400;
-  color:var(--text-charcoal);
   line-height:.96;
+  color:var(--charcoal);
   text-shadow:0 2px 14px rgba(248,244,236,.95);
 }
-
-.hero-subtitle {
-  position:relative;
-  z-index:2;
-  font-family:Cinzel,serif;
-  font-size:12.5px;
-  font-weight:600;
-  letter-spacing:3.2px;
-  text-transform:uppercase;
-  color:var(--text-charcoal);
-  margin-bottom:14px;
-}
-
-.hero-with-word {
-  position:relative;
-  z-index:2;
-  font-style:italic;
-  font-size:28px;
-  color:var(--text-muted);
-  margin:2px 0;
-}
-
-.hero-couple-portrait-wrap {
-  position:relative;
-  z-index:1;
-  width:100%;
-  max-width:390px;
-  margin:-95px auto 0;
-  display:flex;
-  justify-content:center;
-  align-items:flex-end;
-  pointer-events:none;
-}
-
-.hero-couple-portrait {
-  width:100%;
-  height:auto;
-  max-height:490px;
-  object-fit:contain;
-  object-position:top center;
-  display:block;
-  -webkit-mask-image:linear-gradient(
-    to bottom,#000 0%,#000 76%,transparent 100%
-  );
-  mask-image:linear-gradient(
-    to bottom,#000 0%,#000 76%,transparent 100%
-  );
-  filter:drop-shadow(0 12px 24px rgba(43,40,36,.14));
-}
-
-.scroll-explore-cue {
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  margin-top:12px;
-  padding:8px 18px;
-  border-radius:999px;
-  background:rgba(248,244,236,.9);
-  border:1px solid rgba(158,123,59,.35);
-  font-family:Montserrat,sans-serif;
-  font-size:10px;
-  font-weight:600;
-  letter-spacing:2.2px;
-  text-transform:uppercase;
-  color:var(--gold-dark);
-  text-decoration:none;
-  animation:gentleFloat 2.4s ease-in-out infinite;
-}
-
-@keyframes gentleFloat {
-  0%,100% { transform:translateY(0);opacity:.85; }
-  50% { transform:translateY(6px);opacity:1; }
-}
-
-/* FAMILY DETAILS */
 
 .script-gold-md {
   font-family:'Great Vibes',cursive;
   font-size:clamp(48px,13vw,60px);
-  color:var(--gold-primary);
+  color:var(--gold);
   line-height:1.05;
 }
 
-.parent-details {
-  font-size:17px;
+.cinzel-heading {
+  font-family:'Cinzel',serif;
+  font-size:clamp(25px,6.8vw,30px);
   font-weight:600;
-  max-width:340px;
-  margin:4px auto 12px;
+  letter-spacing:2.6px;
+  color:var(--gold-dark);
+  text-transform:uppercase;
 }
-
-.gold-ampersand {
-  font-family:'Great Vibes',cursive;
-  font-size:38px;
-  color:var(--gold-primary);
-  line-height:1;
-  margin:4px 0;
-}
-
-.pleasure-line {
-  font-style:italic;
-  font-size:20px;
-  max-width:325px;
-  margin:16px auto 6px;
-  line-height:1.42;
-}
-
-.family-footer-note {
-  font-size:16.5px;
-  font-weight:600;
-  color:var(--text-muted);
-  margin-top:10px;
-  letter-spacing:.4px;
-}
-
-/* ORNAMENTS */
 
 .ornament-divider {
   display:flex;
@@ -270,15 +147,13 @@ body {
 .ornament-line {
   flex:1;
   height:1px;
-  background:linear-gradient(
-    90deg,transparent,var(--gold-primary),transparent
-  );
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
 }
 
 .lotus-icon {
   width:44px;
   height:24px;
-  stroke:var(--gold-primary);
+  stroke:var(--gold);
   fill:none;
   stroke-width:1.3;
   flex-shrink:0;
@@ -287,11 +162,119 @@ body {
 .lotus-icon-lg {
   width:68px;
   height:36px;
-  stroke:var(--gold-primary);
+  stroke:var(--gold);
   fill:none;
   stroke-width:1.25;
   display:block;
   margin:0 auto 14px;
+}
+
+.family-footer-note {
+  font-size:16.5px;
+  font-weight:600;
+  color:var(--muted);
+  margin-top:10px;
+}
+
+/* HERO */
+
+.hero-section {
+  min-height:calc(100dvh - 170px);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding-top:8px;
+  padding-bottom:12px;
+  background:radial-gradient(
+    ellipse at top center,
+    rgba(248,244,236,.85),
+    rgba(248,244,236,.4) 55%,
+    transparent
+  );
+}
+
+.hero-subtitle {
+  font-family:'Cinzel',serif;
+  font-size:12.5px;
+  font-weight:600;
+  letter-spacing:3.2px;
+  text-transform:uppercase;
+  margin-bottom:14px;
+}
+
+.hero-with-word {
+  font-size:28px;
+  font-style:italic;
+  color:var(--muted);
+  margin:2px 0;
+}
+
+.hero-couple-portrait-wrap {
+  width:100%;
+  max-width:390px;
+  margin:-95px auto 0;
+  display:flex;
+  justify-content:center;
+  align-items:flex-end;
+  pointer-events:none;
+}
+
+.hero-couple-portrait {
+  width:100%;
+  height:auto;
+  max-height:490px;
+  object-fit:contain;
+  object-position:center;
+  display:block;
+  filter:drop-shadow(0 12px 24px rgba(43,40,36,.14));
+}
+
+.scroll-explore-cue {
+  display:inline-flex;
+  align-items:center;
+  margin-top:12px;
+  padding:8px 18px;
+  border-radius:999px;
+  background:rgba(248,244,236,.9);
+  border:1px solid rgba(158,123,59,.35);
+  font-family:'Montserrat',sans-serif;
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--gold-dark);
+  text-decoration:none;
+  animation:float 2.4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% {transform:translateY(0)}
+  50% {transform:translateY(6px)}
+}
+
+/* FAMILY DETAILS */
+
+.parent-details {
+  font-size:17px;
+  font-weight:600;
+  max-width:340px;
+  margin:4px auto 12px;
+}
+
+.gold-ampersand {
+  font-family:'Great Vibes',cursive;
+  font-size:38px;
+  color:var(--gold);
+  line-height:1;
+  margin:4px 0;
+}
+
+.pleasure-line {
+  font-size:20px;
+  font-style:italic;
+  max-width:325px;
+  margin:16px auto 6px;
+  line-height:1.42;
 }
 
 /* PHOTO COLLAGE */
@@ -319,43 +302,43 @@ body {
   position:relative;
   z-index:3;
   display:grid;
-  grid-template-columns:repeat(2,1fr);
+  grid-template-columns:repeat(2,minmax(0,1fr));
   gap:28px 14px;
   align-items:start;
 }
 
 .polaroid-frame {
   position:relative;
+  min-width:0;
   background:#FCF9F2;
   padding:7px 7px 22px;
   border-radius:3px;
   border:1px solid #E5DAC4;
-  box-shadow:0 12px 26px rgba(43,40,36,.22),
-             0 2px 6px rgba(43,40,36,.12);
+  box-shadow:0 12px 26px rgba(43,40,36,.22),0 2px 6px rgba(43,40,36,.12);
   cursor:pointer;
-  transition:transform .25s ease,box-shadow .25s ease;
+  transition:transform .3s ease;
 }
 
-.polaroid-frame:nth-child(1) {
-  transform:rotate(-1.8deg);
+.polaroid-frame:nth-child(1) {transform:rotate(-1.8deg)}
+.polaroid-frame:nth-child(2) {transform:rotate(1.7deg) translateY(22px)}
+.polaroid-frame:nth-child(3) {transform:rotate(1.3deg)}
+.polaroid-frame:nth-child(4) {transform:rotate(-1.6deg) translateY(20px)}
+
+.polaroid-frame:active {
+  transform:scale(.98);
 }
 
-.polaroid-frame:nth-child(2) {
-  transform:rotate(1.7deg) translateY(22px);
-}
+/* IMPORTANT: ORIGINAL PHOTO PROPORTIONS ARE PRESERVED */
 
-.polaroid-frame:nth-child(3) {
-  transform:rotate(1.3deg);
-}
-
-.polaroid-frame:nth-child(4) {
-  transform:rotate(-1.6deg) translateY(20px);
-}
-
-.polaroid-frame:hover {
-  transform:scale(1.03) rotate(0);
-  box-shadow:0 18px 34px rgba(43,40,36,.3);
-  z-index:5;
+.polaroid-photo {
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:auto;
+  object-fit:contain;
+  object-position:center;
+  background:#FCF9F2;
+  border-radius:1px;
 }
 
 .clothespin-l,.clothespin-r {
@@ -369,31 +352,15 @@ body {
   z-index:4;
 }
 
-.clothespin-l {
-  left:18%;
-  transform:rotate(-4deg);
-}
-
-.clothespin-r {
-  right:18%;
-  transform:rotate(4deg);
-}
-
-.polaroid-photo {
-  width:100%;
-  aspect-ratio:3/4;
-  object-fit:cover;
-  object-position:top center;
-  display:block;
-  background:#EFE7D6;
-}
+.clothespin-l {left:18%;transform:rotate(-4deg)}
+.clothespin-r {right:18%;transform:rotate(4deg)}
 
 .polaroid-note {
   font-family:'Great Vibes',cursive;
   font-size:18px;
-  color:var(--text-muted);
+  color:var(--muted);
   margin-top:7px;
-  line-height:1;
+  line-height:1.2;
 }
 
 /* SAVE THE DATE */
@@ -401,51 +368,43 @@ body {
 .save-date-heading {
   font-size:clamp(42px,11vw,50px);
   font-weight:600;
-  color:var(--navy-accent);
+  color:var(--navy);
   line-height:1.1;
   margin-bottom:16px;
 }
 
-.january-label {
-  font-family:Montserrat,sans-serif;
+.january-label,.sunday-year-row {
+  font-family:'Montserrat',sans-serif;
   font-size:13px;
-  letter-spacing:3.6px;
-  color:var(--text-muted);
+  letter-spacing:3px;
+  color:var(--muted);
 }
 
 .oversized-date-num {
   font-size:98px;
   font-weight:600;
-  color:var(--gold-primary);
+  color:var(--gold);
   line-height:.92;
   margin:4px 0 8px;
 }
 
-.sunday-year-row {
-  font-family:Montserrat,sans-serif;
-  font-size:13px;
-  letter-spacing:3px;
-  color:var(--text-muted);
-  margin-bottom:24px;
-}
+.sunday-year-row {margin-bottom:24px}
 
 .forever-caption {
-  font-style:italic;
   font-size:27px;
-  font-weight:600;
-  color:var(--navy-accent);
+  font-style:italic;
+  color:var(--navy);
   margin-bottom:14px;
 }
 
 .countdown-bar {
   display:grid;
   grid-template-columns:repeat(4,1fr);
-  align-items:center;
   max-width:350px;
   margin:0 auto 18px;
   padding:12px 4px;
   border-radius:14px;
-  background:rgba(248,244,236,.8);
+  background:rgba(248,244,236,.85);
   border:1px solid rgba(158,123,59,.28);
 }
 
@@ -467,43 +426,33 @@ body {
 .cd-val {
   font-size:32px;
   font-weight:700;
-  color:var(--text-charcoal);
-  line-height:1.05;
   display:block;
+  line-height:1.05;
 }
 
 .cd-lbl {
-  font-family:Montserrat,sans-serif;
+  font-family:'Montserrat',sans-serif;
   font-size:9px;
   font-weight:600;
-  letter-spacing:1.5px;
-  color:var(--text-muted);
+  letter-spacing:1px;
   text-transform:uppercase;
-  margin-top:3px;
   display:block;
+  margin-top:3px;
 }
 
 .couple-date-stamp {
   font-size:15.5px;
   font-weight:600;
-  color:var(--text-muted);
+  color:var(--muted);
   letter-spacing:.6px;
 }
 
 /* CELEBRATIONS */
 
-.cinzel-heading {
-  font-family:Cinzel,serif;
-  font-size:clamp(25px,6.8vw,30px);
-  font-weight:600;
-  letter-spacing:2.6px;
-  color:var(--gold-dark);
-  text-transform:uppercase;
-}
-
 .celebrations-grid {
   display:flex;
   flex-direction:column;
+  gap:18px;
 }
 
 .celebration-card {
@@ -511,7 +460,7 @@ body {
   padding:22px 16px;
   margin:10px auto;
   border-radius:20px;
-  background:rgba(255,252,246,.8);
+  background:rgba(255,252,246,.88);
   border:1px solid rgba(158,123,59,.26);
   box-shadow:0 8px 22px rgba(43,40,36,.06);
   overflow:hidden;
@@ -524,30 +473,20 @@ body {
   pointer-events:none;
 }
 
-.floral-tr {
-  top:-6px;
-  right:-6px;
-}
-
-.floral-bl {
-  bottom:-6px;
-  left:-6px;
-  transform:rotate(180deg);
-}
+.floral-tr {top:-6px;right:-6px}
+.floral-bl {bottom:-6px;left:-6px;transform:rotate(180deg)}
 
 .event-name-caps {
-  font-family:Cinzel,serif;
+  font-family:'Cinzel',serif;
   font-size:24px;
   font-weight:600;
   letter-spacing:2.5px;
-  color:var(--gold-primary);
-  margin-bottom:2px;
+  color:var(--gold);
 }
 
 .event-tagline-script {
   font-family:'Great Vibes',cursive;
   font-size:38px;
-  color:var(--text-charcoal);
   line-height:1.1;
   margin-bottom:8px;
 }
@@ -559,11 +498,12 @@ body {
 }
 
 .event-location-line {
-  font-family:Montserrat,sans-serif;
+  font-family:'Montserrat',sans-serif;
   font-size:11px;
   font-weight:600;
   letter-spacing:2px;
-  color:var(--text-muted);
+  color:var(--muted);
+  text-transform:uppercase;
 }
 
 /* VENUE */
@@ -571,10 +511,9 @@ body {
 .map-pin-svg {
   width:26px;
   height:26px;
-  stroke:var(--gold-primary);
+  stroke:var(--gold);
   fill:none;
   stroke-width:1.7;
-  display:block;
   margin:4px auto 12px;
 }
 
@@ -588,20 +527,18 @@ body {
 .venue-city-display {
   font-size:26px;
   font-weight:600;
-  line-height:1.2;
 }
 
 .venue-region-display {
   font-size:17px;
-  color:var(--text-muted);
-  margin-bottom:10px;
+  color:var(--muted);
 }
 
 .timings-strip {
-  font-family:Montserrat,sans-serif;
+  font-family:'Montserrat',sans-serif;
   font-size:11px;
   font-weight:600;
-  letter-spacing:1.6px;
+  letter-spacing:1.2px;
   margin:10px 0 22px;
 }
 
@@ -610,28 +547,25 @@ body {
   align-items:center;
   justify-content:center;
   gap:10px;
-  padding:15px 30px;
-  min-width:240px;
-  border:1.25px solid var(--gold-primary);
+  padding:15px 22px;
+  min-width:220px;
+  border:1.25px solid var(--gold);
   border-radius:6px;
-  background:rgba(248,244,236,.9);
+  background:rgba(248,244,236,.95);
   color:var(--gold-dark);
-  font-family:Montserrat,sans-serif;
-  font-size:11.5px;
+  font-family:'Montserrat',sans-serif;
+  font-size:11px;
   font-weight:600;
-  letter-spacing:2.2px;
+  letter-spacing:1.5px;
   text-transform:uppercase;
   text-decoration:none;
   cursor:pointer;
   transition:all .25s ease;
-  box-shadow:0 4px 14px rgba(158,123,59,.12);
 }
 
-.gold-action-btn:hover,
 .gold-action-btn:active {
-  background:var(--gold-primary);
+  background:var(--gold);
   color:white;
-  transform:translateY(-2px);
 }
 
 .gold-action-btn svg {
@@ -645,10 +579,10 @@ body {
 /* CLOSING */
 
 .closing-blessing-quote {
-  font-style:italic;
   font-size:27px;
+  font-style:italic;
   font-weight:600;
-  color:var(--navy-accent);
+  color:var(--navy);
   line-height:1.32;
   max-width:340px;
   margin:6px auto 22px;
@@ -657,17 +591,17 @@ body {
 .closing-couple-script {
   font-family:'Great Vibes',cursive;
   font-size:clamp(48px,13vw,60px);
-  color:var(--gold-primary);
+  color:var(--gold);
   line-height:1.1;
   margin:4px 0 22px;
 }
 
 .numeric-wedding-date {
-  font-family:Montserrat,sans-serif;
+  font-family:'Montserrat',sans-serif;
   font-size:13px;
   font-weight:600;
-  letter-spacing:3.5px;
-  color:var(--text-muted);
+  letter-spacing:3px;
+  color:var(--muted);
   margin-top:6px;
 }
 
@@ -677,56 +611,49 @@ body {
   position:fixed;
   inset:0;
   z-index:50;
-  background:rgba(24,22,19,.88);
+  background:rgba(24,22,19,.9);
+  backdrop-filter:blur(5px);
   display:none;
   align-items:center;
   justify-content:center;
   padding:24px;
 }
 
-.lightbox-backdrop.active {
-  display:flex;
-}
+.lightbox-backdrop.active {display:flex}
 
 .lightbox-polaroid {
   position:relative;
-  width:auto;
-  max-width:min(92vw,620px);
+  max-width:92vw;
+  max-height:90dvh;
   background:#FCF9F2;
-  padding:14px 14px 26px;
+  padding:12px 12px 24px;
   border-radius:8px;
   text-align:center;
-  display:inline-flex;
-  flex-direction:column;
-  align-items:center;
   box-shadow:0 24px 60px rgba(0,0,0,.5);
 }
 
 .lightbox-polaroid img {
-  width:auto;
-  max-width:100%;
-  max-height:76vh;
-  height:auto;
-  object-fit:contain;
-  border-radius:4px;
   display:block;
+  width:auto;
+  height:auto;
+  max-width:100%;
+  max-height:76dvh;
+  object-fit:contain;
 }
 
 .lightbox-close-btn {
   position:absolute;
   top:-14px;
   right:-14px;
-  width:34px;
-  height:34px;
+  width:36px;
+  height:36px;
   border-radius:50%;
-  border:1px solid var(--gold-primary);
-  background:var(--bg-cream);
-  color:var(--text-charcoal);
-  font-size:18px;
+  border:1px solid var(--gold);
+  background:var(--cream);
+  color:var(--charcoal);
+  font-size:22px;
   cursor:pointer;
-  display:flex;
-  align-items:center;
-  justify-content:center;
+  z-index:2;
 }
 
 /* SHARE TOAST */
@@ -737,18 +664,17 @@ body {
   left:50%;
   transform:translateX(-50%) translateY(20px);
   z-index:60;
-  background:var(--navy-accent);
-  color:#F8F4EC;
-  font-family:Montserrat,sans-serif;
+  background:var(--navy);
+  color:var(--cream);
+  font-family:'Montserrat',sans-serif;
   font-size:12px;
-  letter-spacing:.8px;
   padding:12px 22px;
   border-radius:999px;
-  border:1px solid var(--gold-light);
   opacity:0;
   pointer-events:none;
-  transition:all .3s ease;
-  white-space:nowrap;
+  transition:.3s;
+  width:max-content;
+  max-width:90%;
 }
 
 .share-toast.visible {
@@ -761,49 +687,34 @@ body {
 @media(min-width:768px) {
   .fixed-bg-stage {
     max-width:100%;
-    background-image:url("BG-desktop.jpg");
-    box-shadow:none;
+    background-image:url('BG-desktop.jpg');
   }
 
   .scroll-container {
     max-width:760px;
-    padding:clamp(100px,13vh,145px) 32px clamp(110px,14vh,150px);
+    padding:110px 32px 140px;
     gap:56px;
   }
 
-  .float-section {
-    padding:42px 36px;
-  }
-
-  .hero-section {
-    min-height:calc(100vh - 130px);
-    min-height:calc(100dvh - 130px);
-    padding-top:4px;
-  }
+  .float-section {padding:42px 36px}
 
   .hero-couple-portrait-wrap {
     max-width:420px;
     margin:-105px auto 0;
   }
 
-  .hero-couple-portrait {
-    max-height:460px;
-  }
+  .hero-couple-portrait {max-height:460px}
 
-  .parent-details,
-  .pleasure-line,
-  .closing-blessing-quote {
+  .parent-details,.pleasure-line,.closing-blessing-quote {
     max-width:480px;
   }
 
   .clothesline-wrapper {
     max-width:620px;
-    margin:0 auto;
+    margin:auto;
   }
 
-  .polaroid-grid {
-    gap:34px 28px;
-  }
+  .polaroid-grid {gap:34px 28px}
 
   .countdown-bar {
     max-width:420px;
@@ -812,9 +723,8 @@ body {
 
   .celebrations-grid {
     display:grid;
-    grid-template-columns:repeat(2,1fr);
+    grid-template-columns:repeat(2,minmax(0,1fr));
     gap:24px;
-    align-items:stretch;
   }
 
   .celebration-card {
@@ -825,40 +735,15 @@ body {
     padding:28px 20px;
   }
 
-  .celebrations-mid-divider {
-    display:none;
-  }
+  .celebrations-mid-divider {display:none}
 }
 
 @media(min-width:1024px) {
-  .scroll-container {
-    max-width:880px;
-  }
-
-  .clothesline-wrapper {
-    max-width:660px;
-  }
-
+  .scroll-container {max-width:880px}
+  .clothesline-wrapper {max-width:660px}
   .hero-couple-portrait-wrap {
     max-width:440px;
     margin:-115px auto 0;
-  }
-
-  .hero-couple-portrait {
-    max-height:480px;
-  }
-}
-
-@media(prefers-reduced-motion:reduce) {
-  html {
-    scroll-behavior:auto;
-  }
-
-  .float-section,
-  .scroll-explore-cue,
-  .gold-action-btn {
-    animation:none;
-    transition:none;
   }
 }
 </style>
@@ -873,173 +758,182 @@ body {
 <!-- 1. HERO -->
 
 <section class="float-section hero-section is-visible" id="ceremony">
+  <p class="hero-subtitle">The Wedding Ceremony Of</p>
 
-<p class="hero-subtitle">The Wedding Ceremony Of</p>
+  <h1 class="script-hero">Mayur</h1>
+  <p class="hero-with-word">with</p>
+  <h1 class="script-hero">Rucha</h1>
 
-<h1 class="script-hero">Mayur</h1>
+  <div class="hero-couple-portrait-wrap">
+    <img
+      class="hero-couple-portrait"
+      src="couple%20photo.png"
+      alt="Mayur and Rucha"
+      fetchpriority="high"
+      decoding="async"
+    >
+  </div>
 
-<p class="hero-with-word">with</p>
-
-<h1 class="script-hero">Rucha</h1>
-
-<div class="hero-couple-portrait-wrap">
-<img
-class="hero-couple-portrait"
-src="couple photo.png"
-alt="Mayur and Rucha in traditional wedding attire"
-width="700"
-height="900"
-fetchpriority="high"
-decoding="async">
-</div>
-
-<a href="#families" class="scroll-explore-cue">
-<span>Scroll to Explore &darr;</span>
-</a>
-
+  <a href="#families" class="scroll-explore-cue">
+    Scroll to Explore ↓
+  </a>
 </section>
 
 <!-- 2. FAMILY DETAILS -->
 
 <section class="float-section" id="families">
 
-<p class="eyebrow">Together With Their Families</p>
+  <p class="eyebrow">Together With Their Families</p>
 
-<h2 class="script-gold-md">Mayur</h2>
+  <h2 class="script-gold-md">Mayur</h2>
 
-<p class="parent-details">
-Son of Mr. Ashok Bhimrao More &amp;
-Mrs. Sindhu Ashok More
-</p>
+  <p class="parent-details">
+    Son of Mr. Ashok Bhimrao More & Mrs. Sindhu Ashok More
+  </p>
 
-<div class="gold-ampersand">&amp;</div>
+  <div class="gold-ampersand">&</div>
 
-<h2 class="script-gold-md">Rucha</h2>
+  <h2 class="script-gold-md">Rucha</h2>
 
-<p class="parent-details">
-Daughter of Mr. Dilip Ukhaji Ingle &amp;
-Mrs. Nisha Dilip Ingle
-</p>
+  <p class="parent-details">
+    Daughter of Mr. Dilip Ukhaji Ingle & Mrs. Nisha Dilip Ingle
+  </p>
 
-<p class="pleasure-line">
-Request the pleasure of your company<br>
-as they begin their journey together.
-</p>
+  <p class="pleasure-line">
+    Request the pleasure of your company<br>
+    as they begin their journey together.
+  </p>
 
-<div class="ornament-divider">
-<span class="ornament-line"></span>
+  <div class="ornament-divider">
+    <span class="ornament-line"></span>
+    <span style="color:var(--gold)">❀</span>
+    <span class="ornament-line"></span>
+  </div>
 
-<svg class="lotus-icon" viewBox="0 0 64 34">
-<path d="M32 6 C27 14,27 24,32 28 C37 24,37 14,32 6Z"/>
-<path d="M32 28 C23 25,19 16,22 10 C26 14,29 21,32 28Z"/>
-<path d="M32 28 C41 25,45 16,42 10 C38 14,35 21,32 28Z"/>
-<path d="M32 28 C18 28,12 22,12 16 C18 18,25 22,32 28Z"/>
-<path d="M32 28 C46 28,52 22,52 16 C46 18,39 22,32 28Z"/>
-</svg>
-
-<span class="ornament-line"></span>
-</div>
-
-<p class="family-footer-note">
-With love, the More &amp; Ingle families
-</p>
+  <p class="family-footer-note">
+    With love, the More & Ingle families
+  </p>
 
 </section>
 
-<!-- 3. PHOTO COLLAGE -->
+<!-- 3. PHOTO GALLERY -->
 
 <section class="float-section collage-section" id="collage">
 
-<p class="eyebrow">Cherished Moments</p>
+  <p class="eyebrow">Cherished Moments</p>
 
-<div class="clothesline-wrapper">
+  <div class="clothesline-wrapper">
 
-<svg class="twine-overlay" viewBox="0 0 400 520" preserveAspectRatio="none">
-<path d="M -10 18 Q 190 42 410 12" stroke="#8C6D46" stroke-width="1.6" fill="none"/>
-<path d="M -10 245 Q 200 272 410 238" stroke="#8C6D46" stroke-width="1.6" fill="none"/>
-<circle cx="95" cy="30" r="2.8" fill="#D4AF37"/>
-<circle cx="290" cy="24" r="2.8" fill="#D4AF37"/>
-<circle cx="150" cy="258" r="2.8" fill="#D4AF37"/>
-<circle cx="330" cy="248" r="2.8" fill="#D4AF37"/>
-</svg>
+    <svg class="twine-overlay" viewBox="0 0 400 520" preserveAspectRatio="none">
+      <path d="M-10 18 Q190 42 410 12"
+        stroke="#8C6D46" stroke-width="1.6" fill="none"/>
+      <path d="M-10 245 Q200 272 410 238"
+        stroke="#8C6D46" stroke-width="1.6" fill="none"/>
+      <circle cx="95" cy="30" r="2.8" fill="#D4AF37"/>
+      <circle cx="290" cy="24" r="2.8" fill="#D4AF37"/>
+      <circle cx="150" cy="258" r="2.8" fill="#D4AF37"/>
+      <circle cx="330" cy="248" r="2.8" fill="#D4AF37"/>
+    </svg>
 
-<div class="polaroid-grid">
+    <div class="polaroid-grid">
 
-<div class="polaroid-frame" role="button" tabindex="0">
-<span class="clothespin-l"></span>
-<span class="clothespin-r"></span>
-<img class="polaroid-photo" src="1st.png" alt="Golden hour couple portrait" loading="lazy" decoding="async" width="600" height="800">
-<p class="polaroid-note">Golden hour promises</p>
-</div>
+      <div class="polaroid-frame" tabindex="0" role="button"
+        aria-label="Open Golden hour promises photo" onclick="openLightbox(this)">
+        <span class="clothespin-l"></span>
+        <span class="clothespin-r"></span>
+        <img class="polaroid-photo"
+          src="1st.png"
+          alt="Golden hour couple photograph"
+          loading="lazy" decoding="async">
+        <p class="polaroid-note">Golden hour promises</p>
+      </div>
 
-<div class="polaroid-frame" role="button" tabindex="0">
-<span class="clothespin-l"></span>
-<span class="clothespin-r"></span>
-<img class="polaroid-photo" src="2nd.png" alt="Garden path portrait" loading="lazy" decoding="async" width="600" height="800">
-<p class="polaroid-note">Laughter &amp; sunshine</p>
-</div>
+      <div class="polaroid-frame" tabindex="0" role="button"
+        aria-label="Open Laughter and sunshine photo" onclick="openLightbox(this)">
+        <span class="clothespin-l"></span>
+        <span class="clothespin-r"></span>
+        <img class="polaroid-photo"
+          src="2nd.png"
+          alt="Couple walking together"
+          loading="lazy" decoding="async">
+        <p class="polaroid-note">Laughter & Sunshine</p>
+      </div>
 
-<div class="polaroid-frame" role="button" tabindex="0">
-<span class="clothespin-l"></span>
-<span class="clothespin-r"></span>
-<img class="polaroid-photo" src="3rd.png" alt="Monochrome lakeside portrait" loading="lazy" decoding="async" width="600" height="800">
-<p class="polaroid-note">Forever begins</p>
-</div>
+      <div class="polaroid-frame" tabindex="0" role="button"
+        aria-label="Open Forever begins photo" onclick="openLightbox(this)">
+        <span class="clothespin-l"></span>
+        <span class="clothespin-r"></span>
+        <img class="polaroid-photo"
+          src="3rd.png"
+          alt="Monochrome couple portrait"
+          loading="lazy" decoding="async">
+        <p class="polaroid-note">Forever begins</p>
+      </div>
 
-<div class="polaroid-frame" role="button" tabindex="0">
-<span class="clothespin-l"></span>
-<span class="clothespin-r"></span>
-<img class="polaroid-photo" src="4th.png" alt="Lawn walk portrait" loading="lazy" decoding="async" width="600" height="800">
-<p class="polaroid-note">Every step together</p>
-</div>
+      <div class="polaroid-frame" tabindex="0" role="button"
+        aria-label="Open Every step together photo" onclick="openLightbox(this)">
+        <span class="clothespin-l"></span>
+        <span class="clothespin-r"></span>
+        <img class="polaroid-photo"
+          src="4th.png"
+          alt="Couple walking on green lawn"
+          loading="lazy" decoding="async">
+        <p class="polaroid-note">Every step together</p>
+      </div>
 
-</div>
-</div>
+    </div>
+  </div>
 </section>
 
 <!-- 4. SAVE THE DATE -->
 
 <section class="float-section" id="save-the-date">
 
-<p class="eyebrow">A Beautiful Beginning</p>
+  <p class="eyebrow">A Beautiful Beginning</p>
 
-<h2 class="save-date-heading">Save the Date</h2>
+  <h2 class="save-date-heading">Save the Date</h2>
 
-<p class="january-label">JANUARY</p>
+  <p class="january-label">JANUARY</p>
 
-<div class="oversized-date-num">03</div>
+  <div class="oversized-date-num">03</div>
 
-<p class="sunday-year-row">SUNDAY &nbsp;|&nbsp; 2027</p>
+  <p class="sunday-year-row">SUNDAY | 2027</p>
 
-<h3 class="forever-caption">Until our forever begins</h3>
+  <h3 class="forever-caption">Until our forever begins</h3>
 
-<div class="countdown-bar">
+  <div class="countdown-bar" aria-live="polite">
 
-<div class="cd-unit">
-<span class="cd-val" id="cd-days">00</span>
-<span class="cd-lbl">Days</span>
-</div>
+    <div class="cd-unit">
+      <span class="cd-val" id="cd-days">00</span>
+      <span class="cd-lbl">Days</span>
+    </div>
 
-<div class="cd-unit">
-<span class="cd-val" id="cd-hours">00</span>
-<span class="cd-lbl">Hours</span>
-</div>
+    <div class="cd-unit">
+      <span class="cd-val" id="cd-hours">00</span>
+      <span class="cd-lbl">Hours</span>
+    </div>
 
-<div class="cd-unit">
-<span class="cd-val" id="cd-mins">00</span>
-<span class="cd-lbl">Minutes</span>
-</div>
+    <div class="cd-unit">
+      <span class="cd-val" id="cd-mins">00</span>
+      <span class="cd-lbl">Minutes</span>
+    </div>
 
-<div class="cd-unit">
-<span class="cd-val" id="cd-secs">00</span>
-<span class="cd-lbl">Seconds</span>
-</div>
+    <div class="cd-unit">
+      <span class="cd-val" id="cd-secs">00</span>
+      <span class="cd-lbl">Seconds</span>
+    </div>
 
-</div>
+  </div>
 
-<p class="couple-date-stamp">
-Mayur &amp; Rucha &nbsp;&bull;&nbsp; 03 January 2027
-</p>
+  <div class="ornament-divider">
+    <span class="ornament-line"></span>
+    <span style="color:var(--gold)">❀</span>
+    <span class="ornament-line"></span>
+  </div>
+
+  <p class="couple-date-stamp">
+    Mayur & Rucha • 03 January 2027
+  </p>
 
 </section>
 
@@ -1047,89 +941,78 @@ Mayur &amp; Rucha &nbsp;&bull;&nbsp; 03 January 2027
 
 <section class="float-section" id="celebrations">
 
-<h2 class="cinzel-heading">Celebrations</h2>
+  <h2 class="cinzel-heading">Celebrations</h2>
 
-<div class="ornament-divider">
-<span class="ornament-line"></span>
-<span style="color:var(--gold-primary);">&#10087;</span>
-<span class="ornament-line"></span>
-</div>
+  <div class="ornament-divider">
+    <span class="ornament-line"></span>
+    <span style="color:var(--gold)">❀</span>
+    <span class="ornament-line"></span>
+  </div>
 
-<div class="celebrations-grid">
+  <div class="celebrations-grid">
 
-<div class="celebration-card">
+    <!-- HALDI -->
 
-<svg class="floral-tr" viewBox="0 0 100 100">
-<path d="M18 14 Q55 18 82 78" stroke="#8FA176" stroke-width="2" fill="none"/>
-<circle cx="46" cy="20" r="11" fill="#F6B93B"/>
-<circle cx="46" cy="20" r="6" fill="#E58E26"/>
-<circle cx="68" cy="34" r="13" fill="#FAD390"/>
-<circle cx="68" cy="34" r="8" fill="#F6B93B"/>
-<circle cx="80" cy="56" r="10" fill="#F6B93B"/>
-</svg>
+    <div class="celebration-card">
 
-<svg class="floral-bl" viewBox="0 0 100 100">
-<path d="M18 14 Q55 18 82 78" stroke="#8FA176" stroke-width="2" fill="none"/>
-<circle cx="46" cy="20" r="11" fill="#F6B93B"/>
-<circle cx="46" cy="20" r="6" fill="#E58E26"/>
-<circle cx="68" cy="34" r="13" fill="#FAD390"/>
-<circle cx="68" cy="34" r="8" fill="#F6B93B"/>
-</svg>
+      <svg class="floral-tr" viewBox="0 0 100 100">
+        <path d="M18 14 Q55 18 82 78"
+          stroke="#8FA176" stroke-width="2" fill="none"/>
+        <circle cx="46" cy="20" r="11" fill="#F6B93B"/>
+        <circle cx="46" cy="20" r="6" fill="#E58E26"/>
+        <circle cx="68" cy="34" r="13" fill="#FAD390"/>
+        <circle cx="68" cy="34" r="8" fill="#F6B93B"/>
+        <circle cx="80" cy="56" r="10" fill="#F6B93B"/>
+      </svg>
 
-<h3 class="event-name-caps">HALDI</h3>
+      <h3 class="event-name-caps">HALDI</h3>
+      <p class="event-tagline-script">Turmeric & Joy</p>
 
-<p class="event-tagline-script">Turmeric &amp; Joy</p>
+      <p class="event-time-line">
+        Sunday, 03 January 2027<br>
+        11:30 AM
+      </p>
 
-<p class="event-time-line">
-Sunday, 03 January 2027 &bull; 11:30 AM
-</p>
+      <p class="event-location-line">
+        PASALKAR LAWNS, PUNE
+      </p>
 
-<p class="event-location-line">
-PASALKAR LAWNS, PUNE
-</p>
+    </div>
 
-</div>
+    <!-- WEDDING -->
 
-<div class="ornament-divider celebrations-mid-divider">
-<span class="ornament-line"></span>
-<span style="color:var(--gold-primary);">&#10087;</span>
-<span class="ornament-line"></span>
-</div>
+    <div class="celebration-card">
 
-<div class="celebration-card">
+      <svg class="floral-tr" viewBox="0 0 100 100">
+        <path d="M20 14 Q58 20 82 76"
+          stroke="#8C9E82" stroke-width="2" fill="none"/>
+        <circle cx="48" cy="20" r="11"
+          fill="#F5EFE2" stroke="#D8CBB3"/>
+        <circle cx="70" cy="36" r="14"
+          fill="#FCF9F2" stroke="#D8CBB3"/>
+        <circle cx="81" cy="58" r="10"
+          fill="#F5EFE2" stroke="#D8CBB3"/>
+      </svg>
 
-<svg class="floral-tr" viewBox="0 0 100 100">
-<path d="M20 14 Q58 20 82 76" stroke="#8C9E82" stroke-width="2" fill="none"/>
-<circle cx="48" cy="20" r="11" fill="#F5EFE2" stroke="#D8CBB3"/>
-<circle cx="70" cy="36" r="14" fill="#FCF9F2" stroke="#D8CBB3"/>
-<circle cx="81" cy="58" r="10" fill="#F5EFE2" stroke="#D8CBB3"/>
-</svg>
+      <h3 class="event-name-caps">WEDDING</h3>
+      <p class="event-tagline-script">Vows & Blessings</p>
 
-<svg class="floral-bl" viewBox="0 0 100 100">
-<path d="M20 14 Q58 20 82 76" stroke="#8C9E82" stroke-width="2" fill="none"/>
-<circle cx="48" cy="20" r="11" fill="#F5EFE2" stroke="#D8CBB3"/>
-<circle cx="70" cy="36" r="14" fill="#FCF9F2" stroke="#D8CBB3"/>
-<circle cx="81" cy="58" r="10" fill="#F5EFE2" stroke="#D8CBB3"/>
-</svg>
+      <p class="event-time-line">
+        Sunday, 03 January 2027<br>
+        6:00 PM
+      </p>
 
-<h3 class="event-name-caps">WEDDING</h3>
+      <p class="event-location-line">
+        PASALKAR LAWNS, PUNE
+      </p>
 
-<p class="event-tagline-script">Vows &amp; Blessings</p>
+    </div>
 
-<p class="event-time-line">
-Sunday, 03 January 2027 &bull; 6:00 PM
-</p>
+  </div>
 
-<p class="event-location-line">
-PASALKAR LAWNS, PUNE
-</p>
-
-</div>
-</div>
-
-<p class="family-footer-note">
-With love, the More &amp; Ingle families
-</p>
+  <p class="family-footer-note">
+    With love, the More & Ingle families
+  </p>
 
 </section>
 
@@ -1137,52 +1020,49 @@ With love, the More &amp; Ingle families
 
 <section class="float-section" id="venue">
 
-<p class="eyebrow">The Celebration</p>
+  <p class="eyebrow">The Celebration</p>
 
-<svg class="map-pin-svg" viewBox="0 0 24 24">
-<path d="M12 21s-7-6.2-7-11.5a7 7 0 1 1 14 0C19 14.8 12 21 12 21z"/>
-<circle cx="12" cy="9.5" r="2.5"/>
-</svg>
+  <svg class="map-pin-svg" viewBox="0 0 24 24">
+    <path d="M12 21s-7-6.2-7-11.5a7 7 0 1 1 14 0C19 14.8 12 21 12 21z"/>
+    <circle cx="12" cy="9.5" r="2.5"/>
+  </svg>
 
-<h2 class="venue-name-display">Pasalkar Lawns</h2>
+  <h2 class="venue-name-display">Pasalkar Lawns</h2>
 
-<p class="venue-city-display">Pune</p>
+  <p class="venue-city-display">Pune</p>
+  <p class="venue-region-display">Maharashtra, India</p>
 
-<p class="venue-region-display">Maharashtra, India</p>
+  <div class="ornament-divider">
+    <span class="ornament-line"></span>
+    <span style="color:var(--gold)">❀</span>
+    <span class="ornament-line"></span>
+  </div>
 
-<div class="ornament-divider">
-<span class="ornament-line"></span>
-<span style="color:var(--gold-primary);">&#10087;</span>
-<span class="ornament-line"></span>
-</div>
+  <p class="timings-strip">
+    HALDI — 11:30 AM<br>
+    WEDDING — 6:00 PM
+  </p>
 
-<p class="timings-strip">
-HALDI &mdash; 11:30 AM &nbsp;&bull;&nbsp; WEDDING &mdash; 6:00 PM
-</p>
+  <a
+    href="https://maps.google.com/?q=Pasalkar+Lawns+Pune"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="gold-action-btn">
+    Get Directions
+    <svg viewBox="0 0 24 24">
+      <path d="M7 17L17 7M17 7H8M17 7V16"/>
+    </svg>
+  </a>
 
-<a
-href="https://maps.google.com/?q=Pasalkar+Lawns+Pune"
-target="_blank"
-rel="noopener noreferrer"
-class="gold-action-btn">
+  <div class="ornament-divider" style="margin-top:22px">
+    <span class="ornament-line"></span>
+    <span style="color:var(--gold)">❀</span>
+    <span class="ornament-line"></span>
+  </div>
 
-<span>Get Directions</span>
-
-<svg viewBox="0 0 24 24">
-<path d="M7 17L17 7M17 7H8M17 7V16"/>
-</svg>
-
-</a>
-
-<div class="ornament-divider">
-<span class="ornament-line"></span>
-<span style="color:var(--gold-primary);">&#10087;</span>
-<span class="ornament-line"></span>
-</div>
-
-<p class="couple-date-stamp">
-Mayur &amp; Rucha &nbsp;&bull;&nbsp; 03 January 2027
-</p>
+  <p class="couple-date-stamp">
+    Mayur & Rucha • 03 January 2027
+  </p>
 
 </section>
 
@@ -1190,338 +1070,230 @@ Mayur &amp; Rucha &nbsp;&bull;&nbsp; 03 January 2027
 
 <section class="float-section" id="closing">
 
-<svg class="lotus-icon-lg" viewBox="0 0 64 34">
-<path d="M32 5 C26 14,26 24,32 29 C38 24,38 14,32 5Z"/>
-<path d="M32 29 C22 26,18 16,21 9 C26 14,29 21,32 29Z"/>
-<path d="M32 29 C42 26,46 16,43 9 C38 14,35 21,32 29Z"/>
-<path d="M32 29 C16 29,10 22,10 15 C17 17,25 22,32 29Z"/>
-<path d="M32 29 C48 29,54 22,54 15 C47 17,39 22,32 29Z"/>
-</svg>
+  <svg class="lotus-icon-lg" viewBox="0 0 64 34">
+    <path d="M32 5 C26 14,26 24,32 29 C38 24,38 14,32 5Z"/>
+    <path d="M32 29 C22 26,18 16,21 9 C26 14,29 21,32 29Z"/>
+    <path d="M32 29 C42 26,46 16,43 9 C38 14,35 21,32 29Z"/>
+    <path d="M32 29 C16 29,10 22,10 15 C17 17,25 22,32 29Z"/>
+    <path d="M32 29 C48 29,54 22,54 15 C47 17,39 22,32 29Z"/>
+  </svg>
 
-<blockquote class="closing-blessing-quote">
-Your presence will make our<br>
-celebration even more special.
-</blockquote>
+  <blockquote class="closing-blessing-quote">
+    Your presence will make our<br>
+    celebration even more special.
+  </blockquote>
 
-<p class="eyebrow">With Love &amp; Blessings</p>
+  <p class="eyebrow">With Love & Blessings</p>
 
-<h2 class="closing-couple-script">Mayur &amp; Rucha</h2>
+  <h2 class="closing-couple-script">
+    Mayur & Rucha
+  </h2>
 
-<button type="button" class="gold-action-btn" id="share-invite-btn">
+  <button type="button" class="gold-action-btn" id="share-invite-btn">
 
-<svg viewBox="0 0 24 24">
-<circle cx="18" cy="5" r="3"/>
-<circle cx="6" cy="12" r="3"/>
-<circle cx="18" cy="19" r="3"/>
-<line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/>
-<line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/>
-</svg>
+    <svg viewBox="0 0 24 24">
+      <circle cx="18" cy="5" r="3"/>
+      <circle cx="6" cy="12" r="3"/>
+      <circle cx="18" cy="19" r="3"/>
+      <line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/>
+      <line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/>
+    </svg>
 
-<span>Share This Invitation</span>
+    Share This Invitation
 
-</button>
+  </button>
 
-<div class="ornament-divider">
-<span class="ornament-line"></span>
-<span style="color:var(--gold-primary);">&#10087;</span>
-<span class="ornament-line"></span>
-</div>
+  <div class="ornament-divider" style="margin-top:24px">
+    <span class="ornament-line"></span>
+    <span style="color:var(--gold)">❀</span>
+    <span class="ornament-line"></span>
+  </div>
 
-<p class="numeric-wedding-date">03 &bull; 01 &bull; 2027</p>
+  <p class="numeric-wedding-date">03 • 01 • 2027</p>
 
-<p class="family-footer-note">
-With love, the More &amp; Ingle families
-</p>
+  <p class="family-footer-note">
+    With love, the More & Ingle families
+  </p>
 
 </section>
 
 </main>
 
-<!-- LIGHTBOX -->
+<!-- PHOTO LIGHTBOX -->
 
-<div class="lightbox-backdrop" id="lightbox-modal" aria-hidden="true">
+<div class="lightbox-backdrop" id="lightbox-modal"
+  onclick="closeLightbox(event)">
 
-<div class="lightbox-polaroid" role="dialog" aria-modal="true">
+  <div class="lightbox-polaroid">
 
-<button
-type="button"
-class="lightbox-close-btn"
-id="lightbox-close"
-aria-label="Close photo">&times;</button>
+    <button class="lightbox-close-btn"
+      onclick="closeLightbox(event)"
+      aria-label="Close photo">
+      &times;
+    </button>
 
-<img id="lightbox-photo" src="" alt="Enlarged couple photograph">
+    <img id="lightbox-photo" src="" alt="Enlarged couple photograph">
 
-<p class="polaroid-note" id="lightbox-note"
-style="font-size:24px;margin-top:12px;"></p>
+    <p class="polaroid-note"
+      id="lightbox-note"
+      style="font-size:24px">
+    </p>
+
+  </div>
 
 </div>
-</div>
-
-<!-- TOAST -->
 
 <div class="share-toast" id="share-toast">
-Invitation link copied to clipboard!
+  Invitation link copied!
 </div>
 
 <script>
+/* SCROLL REVEAL */
 
-/* 1. FAST SCROLL REVEAL */
-
-const sections = document.querySelectorAll(
-  '.float-section:not(.hero-section)'
-);
+const sections = document.querySelectorAll('.float-section');
 
 if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold:0.05,
+    rootMargin:'0px 0px 40px 0px'
+  });
 
-  const observer = new IntersectionObserver(
-    (entries, obs) => {
-
-      entries.forEach(entry => {
-
-        if (entry.isIntersecting) {
-
-          entry.target.classList.add('is-visible');
-
-          obs.unobserve(entry.target);
-
-        }
-
-      });
-
-    },
-    {
-      threshold:0.01,
-      rootMargin:'120px 0px'
+  sections.forEach(section => {
+    if (!section.classList.contains('is-visible')) {
+      observer.observe(section);
     }
-  );
-
-  sections.forEach(section => observer.observe(section));
-
+  });
 } else {
-
-  sections.forEach(section =>
-    section.classList.add('is-visible')
-  );
-
+  sections.forEach(section => section.classList.add('is-visible'));
 }
 
+/* COUNTDOWN */
 
-/* 2. COUNTDOWN */
-
-const weddingTime =
+const weddingTimestamp =
   new Date('2027-01-03T11:30:00+05:30').getTime();
 
-const countdownNodes = {
-
+const countdownElements = {
   days:document.getElementById('cd-days'),
-
   hours:document.getElementById('cd-hours'),
-
   mins:document.getElementById('cd-mins'),
-
   secs:document.getElementById('cd-secs')
-
 };
 
 function updateCountdown() {
+  const diff = weddingTimestamp - Date.now();
 
-  let remaining = Math.max(
-    0,
-    weddingTime - Date.now()
-  );
+  if (diff <= 0) {
+    Object.values(countdownElements).forEach(el => {
+      el.textContent = '00';
+    });
+    return;
+  }
 
-  const days = Math.floor(remaining / 86400000);
+  const days = Math.floor(diff / 86400000);
+  const hours = Math.floor(diff / 3600000) % 24;
+  const mins = Math.floor(diff / 60000) % 60;
+  const secs = Math.floor(diff / 1000) % 60;
 
-  remaining %= 86400000;
-
-  const hours = Math.floor(remaining / 3600000);
-
-  remaining %= 3600000;
-
-  const mins = Math.floor(remaining / 60000);
-
-  remaining %= 60000;
-
-  const secs = Math.floor(remaining / 1000);
-
-  countdownNodes.days.textContent =
-    String(days).padStart(2,'0');
-
-  countdownNodes.hours.textContent =
-    String(hours).padStart(2,'0');
-
-  countdownNodes.mins.textContent =
-    String(mins).padStart(2,'0');
-
-  countdownNodes.secs.textContent =
-    String(secs).padStart(2,'0');
-
+  countdownElements.days.textContent = String(days).padStart(2,'0');
+  countdownElements.hours.textContent = String(hours).padStart(2,'0');
+  countdownElements.mins.textContent = String(mins).padStart(2,'0');
+  countdownElements.secs.textContent = String(secs).padStart(2,'0');
 }
 
 updateCountdown();
+setInterval(updateCountdown,1000);
 
-window.setInterval(updateCountdown,1000);
-
-
-/* 3. PHOTO LIGHTBOX */
-
-const modal =
-  document.getElementById('lightbox-modal');
-
-const lightboxPhoto =
-  document.getElementById('lightbox-photo');
-
-const lightboxNote =
-  document.getElementById('lightbox-note');
+/* PHOTO LIGHTBOX */
 
 function openLightbox(frame) {
+  const img = frame.querySelector('img');
+  const note = frame.querySelector('.polaroid-note');
 
-  const image = frame.querySelector('img');
+  if (!img || !img.complete || !img.naturalWidth) {
+    return;
+  }
 
-  lightboxPhoto.src =
-    image.currentSrc || image.src;
+  const modal = document.getElementById('lightbox-modal');
+  const largeImage = document.getElementById('lightbox-photo');
 
-  lightboxPhoto.alt = image.alt;
-
-  lightboxNote.textContent =
-    frame.querySelector('.polaroid-note')?.textContent || '';
+  largeImage.src = img.currentSrc || img.src;
+  document.getElementById('lightbox-note').textContent =
+    note ? note.textContent : '';
 
   modal.classList.add('active');
-
-  modal.setAttribute('aria-hidden','false');
-
   document.body.style.overflow = 'hidden';
-
 }
 
-function closeLightbox() {
-
-  modal.classList.remove('active');
-
-  modal.setAttribute('aria-hidden','true');
-
-  document.body.style.overflow = '';
-
-  lightboxPhoto.removeAttribute('src');
-
+function closeLightbox(event) {
+  if (
+    event.target.id === 'lightbox-modal' ||
+    event.target.classList.contains('lightbox-close-btn')
+  ) {
+    document.getElementById('lightbox-modal').classList.remove('active');
+    document.body.style.overflow = '';
+  }
 }
 
 document.querySelectorAll('.polaroid-frame').forEach(frame => {
-
-  frame.addEventListener('click',() => {
-
-    openLightbox(frame);
-
-  });
-
   frame.addEventListener('keydown',event => {
-
     if (event.key === 'Enter' || event.key === ' ') {
-
       event.preventDefault();
-
       openLightbox(frame);
-
     }
-
   });
-
-});
-
-document.getElementById('lightbox-close')
-  .addEventListener('click',closeLightbox);
-
-modal.addEventListener('click',event => {
-
-  if (event.target === modal) {
-
-    closeLightbox();
-
-  }
-
 });
 
 document.addEventListener('keydown',event => {
-
   if (event.key === 'Escape') {
-
-    closeLightbox();
-
+    document.getElementById('lightbox-modal').classList.remove('active');
+    document.body.style.overflow = '';
   }
-
 });
 
-
-/* 4. SHARE INVITATION */
-
-const toast =
-  document.getElementById('share-toast');
-
-let toastTimer;
+/* SHARE INVITATION */
 
 function showToast(message) {
-
+  const toast = document.getElementById('share-toast');
   toast.textContent = message;
-
   toast.classList.add('visible');
 
-  clearTimeout(toastTimer);
-
-  toastTimer = setTimeout(() => {
-
+  setTimeout(() => {
     toast.classList.remove('visible');
-
-  },2600);
-
+  },3000);
 }
 
 document.getElementById('share-invite-btn')
-  .addEventListener('click',async () => {
+.addEventListener('click',async () => {
 
-    const payload = {
+  const payload = {
+    title:'Mayur & Rucha — Wedding Invitation',
+    text:'You are cordially invited to the wedding of Mayur & Rucha on Sunday, 03 January 2027 at Pasalkar Lawns, Pune.',
+    url:window.location.href
+  };
 
-      title:'Mayur & Rucha — Digital Wedding Invitation',
-
-      text:'You are cordially invited to the wedding celebration of Mayur & Rucha on Sunday, 03 January 2027 at Pasalkar Lawns, Pune.',
-
-      url:window.location.href
-
-    };
-
-    if (navigator.share) {
-
-      try {
-
-        await navigator.share(payload);
-
-        return;
-
-      } catch(error) {
-
-        if (error.name === 'AbortError') return;
-
-      }
-
-    }
-
+  if (navigator.share) {
     try {
-
-      await navigator.clipboard.writeText(
-        window.location.href
-      );
-
-      showToast('Invitation link copied to share!');
-
+      await navigator.share(payload);
+      return;
     } catch(error) {
-
-      showToast(
-        'Copy this link: ' + window.location.href
-      );
-
+      if (error.name === 'AbortError') return;
     }
+  }
 
-  });
-
+  try {
+    await navigator.clipboard.writeText(window.location.href);
+    showToast('Invitation link copied!');
+  } catch(error) {
+    showToast('Please copy the invitation URL from your browser.');
+  }
+});
 </script>
 
 </body>
