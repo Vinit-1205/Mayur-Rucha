@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Mayur &amp; Rucha — Digital Wedding Invitation</title>
+
+  <!-- Google Fonts: Great Vibes, Cormorant Garamond, Cinzel, and Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & BASE RESET
+       ========================================================================== */
+    :root {
+      --bg-outer: #EAE1D0;
+      --bg-cream: #F8F4EC;
+      --text-charcoal: #2B2824;
+      --text-muted: #554D42;
+      --gold-primary: #9E7B3B;
+      --gold-dark: #7D5F28;
+      --gold-light: #C6A769;
+      --navy-accent: #1E3250;
+      --frame-max-w: 460px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-outer);
+    }
+
+    body {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: var(--text-charcoal);
+      background-color: var(--bg-outer);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* ==========================================================================
+       2. FIXED / STATIONARY BACKGROUND TEMPLATE LAYER
+       Full-bleed stationary on mobile; centered blended stage on laptop/desktop.
+       ========================================================================== */
+    .fixed-bg-stage {
+      position: fixed;
+      inset: 0;
+      margin: 0 auto;
+      width: 100%;
+      max-width: var(--frame-max-w);
+      height: 100dvh;
+      z-index: 0;
+      pointer-events: none;
+      background-color: var(--bg-cream);
+      background-image: url('BG.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      box-shadow: 0 0 60px rgba(43, 40, 36, 0.18);
+    }
+
+    /* ==========================================================================
+       3. SCROLLABLE FOREGROUND CONTAINER
+       ========================================================================== */
+    .scroll-container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: var(--frame-max-w);
+      margin: 0 auto;
+      padding: clamp(135px, 19vh, 170px) 20px clamp(135px, 19vh, 180px);
+      display: flex;
+      flex-direction: column;
+      gap: 64px;
+    }
+
+    /* Floating Section Card with Soft Radial Cream Wash for Crystal Readability */
+    .float-section {
+      position: relative;
+      text-align: center;
+      padding: 34px 18px;
+      border-radius: 36px;
+      background: radial-gradient(
+        ellipse at center,
+        rgba(248, 244, 236, 0.86) 0%,
+        rgba(248, 244, 236, 0.45) 68%,
+        transparent 100%
+      );
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .float-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       4. TYPOGRAPHY & ORNAMENTS
+       ========================================================================== */
+    .eyebrow {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2.8px;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 12px;
+    }
+
+    .script-hero {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(72px, 19vw, 92px);
+      font-weight: 400;
+      color: var(--text-charcoal);
+      line-height: 0.96;
+      text-shadow: 0 2px 14px rgba(248, 244, 236, 0.95);
+    }
+
+    .script-gold-md {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(48px, 13vw, 60px);
+      font-weight: 400;
+      color: var(--gold-primary);
+      line-height: 1.05;
+    }
+
+    .cinzel-heading {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(25px, 6.8vw, 30px);
+      font-weight: 600;
+      letter-spacing: 2.6px;
+      color: var(--gold-dark);
+      text-transform: uppercase;
+    }
+
+    .ornament-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 82%;
+      max-width: 290px;
+      margin: 16px auto;
+    }
+
+    .ornament-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+    }
+
+    .lotus-icon {
+      width: 44px;
+      height: 24px;
+      stroke: var(--gold-primary);
+      fill: none;
+      stroke-width: 1.3;
+      flex-shrink: 0;
+    }
+
+    .lotus-icon-lg {
+      width: 68px;
+      height: 36px;
+      stroke: var(--gold-primary);
+      fill: none;
+      stroke-width: 1.25;
+      display: block;
+      margin: 0 auto 14px;
+    }
+
+    .family-footer-note {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 10px;
+      letter-spacing: 0.4px;
+    }
+
+    /* ==========================================================================
+       5. SECTION 1: HERO — THE WEDDING CEREMONY
+       ========================================================================== */
+    .hero-section {
+      min-height: calc(100dvh - 170px);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      padding-top: 8px;
+      padding-bottom: 12px;
+      background: radial-gradient(
+        ellipse at top center,
+        rgba(248, 244, 236, 0.85) 0%,
+        rgba(248, 244, 236, 0.4) 55%,
+        transparent 100%
+      );
+    }
+
+    .hero-subtitle {
+      position: relative;
+      z-index: 2;
+      font-family: 'Cinzel', serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 3.2px;
+      text-transform: uppercase;
+      color: var(--text-charcoal);
+      margin-bottom: 14px;
+    }
+
+    .script-hero {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-with-word {
+      position: relative;
+      z-index: 2;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 28px;
+      color: var(--text-muted);
+      margin: 2px 0;
+    }
+
+    .hero-couple-portrait-wrap {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 390px;
+      margin: -95px auto 0;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      pointer-events: none;
+    }
+
+    .hero-couple-portrait {
+      width: 100%;
+      height: auto;
+      max-height: 490px;
+      object-fit: contain;
+      object-position: top center;
+      display: block;
+      -webkit-mask-image: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 1) 0%,
+        rgba(0, 0, 0, 1) 76%,
+        rgba(0, 0, 0, 0) 100%
+      );
+      mask-image: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 1) 0%,
+        rgba(0, 0, 0, 1) 76%,
+        rgba(0, 0, 0, 0) 100%
+      );
+      filter: drop-shadow(0 12px 24px rgba(43, 40, 36, 0.14));
+    }
+
+    .scroll-explore-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(248, 244, 236, 0.9);
+      border: 1px solid rgba(158, 123, 59, 0.35);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      text-decoration: none;
+      animation: gentleFloat 2.4s ease-in-out infinite;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); opacity: 0.85; }
+      50% { transform: translateY(6px); opacity: 1; }
+    }
+
+    /* ==========================================================================
+       6. SECTION 2: TOGETHER WITH THEIR FAMILIES (NO DATE INCLUDED)
+       ========================================================================== */
+    .parent-details {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text-charcoal);
+      max-width: 340px;
+      margin: 4px auto 12px;
+    }
+
+    .gold-ampersand {
+      font-family: 'Great Vibes', cursive;
+      font-size: 38px;
+      color: var(--gold-primary);
+      line-height: 1;
+      margin: 4px 0;
+    }
+
+    .pleasure-line {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 20px;
+      color: var(--text-charcoal);
+      max-width: 325px;
+      margin: 16px auto 6px;
+      line-height: 1.42;
+    }
+
+    /* ==========================================================================
+       7. SECTION 3: PHOTO COLLAGE (CLOTHESLINE 2x2 STAGGERED POLAROIDS)
+       ========================================================================== */
+    .collage-section {
+      padding: 24px 8px 42px;
+    }
+
+    .clothesline-wrapper {
+      position: relative;
+      width: 100%;
+      padding: 18px 4px 12px;
+    }
+
+    .twine-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .polaroid-grid {
+      position: relative;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px 14px;
+      align-items: start;
+    }
+
+    .polaroid-frame {
+      position: relative;
+      background: #FCF9F2;
+      padding: 7px 7px 22px;
+      border-radius: 3px;
+      border: 1px solid #E5DAC4;
+      box-shadow: 0 12px 26px rgba(43, 40, 36, 0.22), 0 2px 6px rgba(43, 40, 36, 0.12);
+      cursor: pointer;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .polaroid-frame:nth-child(1) { transform: rotate(-1.8deg); }
+    .polaroid-frame:nth-child(2) { transform: rotate(1.7deg) translateY(22px); }
+    .polaroid-frame:nth-child(3) { transform: rotate(1.3deg); }
+    .polaroid-frame:nth-child(4) { transform: rotate(-1.6deg) translateY(20px); }
+
+    .polaroid-frame:hover {
+      transform: scale(1.04) rotate(0deg);
+      box-shadow: 0 18px 34px rgba(43, 40, 36, 0.3);
+      z-index: 5;
+    }
+
+    /* Wooden Clothespins */
+    .clothespin-l, .clothespin-r {
+      position: absolute;
+      top: -12px;
+      width: 7px;
+      height: 22px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, #B58E60, #D9B98E, #9E784B);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+      z-index: 4;
+    }
+    .clothespin-l { left: 18%; transform: rotate(-4deg); }
+    .clothespin-r { right: 18%; transform: rotate(4deg); }
+
+    .polaroid-photo {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      background-color: #EFE7D6;
+    }
+
+    .polaroid-note {
+      font-family: 'Great Vibes', cursive;
+      font-size: 18px;
+      color: var(--text-muted);
+      margin-top: 7px;
+      line-height: 1;
+    }
+
+    /* ==========================================================================
+       8. SECTION 4: SAVE THE DATE & LIVE COUNTDOWN
+       ========================================================================== */
+    .save-date-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(42px, 11vw, 50px);
+      font-weight: 600;
+      color: var(--navy-accent);
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .january-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 3.6px;
+      color: var(--text-muted);
+    }
+
+    .oversized-date-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 98px;
+      font-weight: 600;
+      color: var(--gold-primary);
+      line-height: 0.92;
+      margin: 4px 0 8px;
+    }
+
+    .sunday-year-row {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .forever-caption {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 27px;
+      font-weight: 600;
+      color: var(--navy-accent);
+      margin-bottom: 14px;
+    }
+
+    .countdown-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      align-items: center;
+      max-width: 350px;
+      margin: 0 auto 18px;
+      padding: 12px 4px;
+      border-radius: 14px;
+      background: rgba(248, 244, 236, 0.8);
+      border: 1px solid rgba(158, 123, 59, 0.28);
+    }
+
+    .cd-unit {
+      position: relative;
+      padding: 4px 2px;
+    }
+
+    .cd-unit:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 15%;
+      height: 70%;
+      width: 1px;
+      background-color: rgba(158, 123, 59, 0.45);
+    }
+
+    .cd-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--text-charcoal);
+      line-height: 1.05;
+      display: block;
+    }
+
+    .cd-lbl {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-top: 3px;
+      display: block;
+    }
+
+    .couple-date-stamp {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.6px;
+    }
+
+    /* ==========================================================================
+       9. SECTION 5: CELEBRATIONS (HALDI & WEDDING)
+       ========================================================================== */
+    .celebration-card {
+      position: relative;
+      padding: 22px 16px;
+      margin: 10px auto;
+      border-radius: 20px;
+      background: rgba(255, 252, 246, 0.8);
+      border: 1px solid rgba(158, 123, 59, 0.26);
+      box-shadow: 0 8px 22px rgba(43, 40, 36, 0.06);
+      overflow: hidden;
+    }
+
+    .floral-tr {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 84px;
+      height: 84px;
+      pointer-events: none;
+    }
+
+    .floral-bl {
+      position: absolute;
+      bottom: -6px;
+      left: -6px;
+      width: 84px;
+      height: 84px;
+      pointer-events: none;
+      transform: rotate(180deg);
+    }
+
+    .event-name-caps {
+      font-family: 'Cinzel', serif;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      color: var(--gold-primary);
+      margin-bottom: 2px;
+    }
+
+    .event-tagline-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: 38px;
+      color: var(--text-charcoal);
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .event-time-line {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text-charcoal);
+      margin-bottom: 4px;
+    }
+
+    .event-location-line {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    /* ==========================================================================
+       10. SECTION 6: VENUE — PASALKAR LAWNS
+       ========================================================================== */
+    .map-pin-svg {
+      width: 26px;
+      height: 26px;
+      stroke: var(--gold-primary);
+      fill: none;
+      stroke-width: 1.7;
+      display: block;
+      margin: 4px auto 12px;
+    }
+
+    .venue-name-display {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(40px, 11vw, 50px);
+      font-weight: 600;
+      color: var(--text-charcoal);
+      line-height: 1.08;
+      margin-bottom: 8px;
+    }
+
+    .venue-city-display {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--text-charcoal);
+      line-height: 1.2;
+    }
+
+    .venue-region-display {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .timings-strip {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.6px;
+      color: var(--text-charcoal);
+      margin: 10px 0 22px;
+    }
+
+    .gold-action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 30px;
+      min-width: 240px;
+      border: 1.25px solid var(--gold-primary);
+      border-radius: 6px;
+      background: rgba(248, 244, 236, 0.9);
+      color: var(--gold-dark);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.28s ease;
+      box-shadow: 0 4px 14px rgba(158, 123, 59, 0.12);
+    }
+
+    .gold-action-btn:hover,
+    .gold-action-btn:active {
+      background: var(--gold-primary);
+      color: #FFFFFF;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(158, 123, 59, 0.28);
+    }
+
+    .gold-action-btn svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+    }
+
+    /* ==========================================================================
+       11. SECTION 7: CLOSING & SHARE (YOUR PRESENCE)
+       ========================================================================== */
+    .closing-blessing-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 27px;
+      font-weight: 600;
+      color: var(--navy-accent);
+      line-height: 1.32;
+      max-width: 340px;
+      margin: 6px auto 22px;
+    }
+
+    .closing-couple-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(48px, 13vw, 60px);
+      color: var(--gold-primary);
+      line-height: 1.1;
+      margin: 4px 0 22px;
+    }
+
+    .numeric-wedding-date {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 3.5px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    /* ==========================================================================
+       12. FULL-SCREEN POLAROID LIGHTBOX & TOAST NOTIFICATION
+       ========================================================================== */
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(24, 22, 19, 0.88);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox-backdrop.active {
+      display: flex;
+    }
+
+    .lightbox-polaroid {
+      position: relative;
+      width: auto;
+      max-width: min(92vw, 620px);
+      background: #FCF9F2;
+      padding: 14px 14px 26px;
+      border-radius: 8px;
+      text-align: center;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox-polaroid img {
+      width: auto;
+      max-width: 100%;
+      max-height: 76vh;
+      height: auto;
+      object-fit: contain;
+      border-radius: 4px;
+      display: block;
+    }
+
+    .lightbox-close-btn {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--gold-primary);
+      background: var(--bg-cream);
+      color: var(--text-charcoal);
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .share-toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 60;
+      background: var(--navy-accent);
+      color: #F8F4EC;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-light);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.35s ease;
+    }
+
+    .share-toast.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ==========================================================================
+       13. RESPONSIVE LAPTOP / TABLET / DESKTOP LAYOUT
+       ========================================================================== */
+    .celebrations-grid {
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 768px) {
+      .fixed-bg-stage {
+        max-width: 100%;
+        background-image: url('BG-desktop.jpg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        box-shadow: none;
+      }
+
+      .scroll-container {
+        max-width: 760px;
+        padding: clamp(100px, 13vh, 145px) 32px clamp(110px, 14vh, 150px);
+        gap: 56px;
+      }
+
+      .float-section {
+        padding: 42px 36px;
+      }
+
+      .hero-section {
+        min-height: calc(100dvh - 130px);
+        padding-top: 4px;
+      }
+
+      .hero-couple-portrait-wrap {
+        max-width: 420px;
+        margin: -105px auto 0;
+      }
+
+      .hero-couple-portrait {
+        max-height: 460px;
+      }
+
+      .parent-details,
+      .pleasure-line,
+      .closing-blessing-quote {
+        max-width: 480px;
+      }
+
+      .clothesline-wrapper {
+        max-width: 620px;
+        margin: 0 auto;
+      }
+
+      .polaroid-grid {
+        gap: 34px 28px;
+      }
+
+      .countdown-bar {
+        max-width: 420px;
+        padding: 14px 8px;
+      }
+
+      .celebrations-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+        align-items: stretch;
+      }
+
+      .celebration-card {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 28px 20px;
+      }
+
+      .celebrations-mid-divider {
+        display: none;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .scroll-container {
+        max-width: 880px;
+      }
+
+      .clothesline-wrapper {
+        max-width: 660px;
+      }
+
+      .hero-couple-portrait-wrap {
+        max-width: 440px;
+        margin: -115px auto 0;
+      }
+
+      .hero-couple-portrait {
+        max-height: 480px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       FIXED STATIONARY BACKGROUND LAYER (BUDDHA, PEACOCK LAMPS & WATERCOLOR)
+       ======================================================================== -->
+  <div class="fixed-bg-stage" id="bg-layer" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       SCROLLABLE FOREGROUND CONTENT (7 SECTIONS IN EXACT SEQUENCE)
+       ======================================================================== -->
+  <main class="scroll-container">
+
+    <!-- 1. HERO / THE WEDDING CEREMONY -->
+    <section class="float-section hero-section is-visible" id="ceremony">
+      <p class="hero-subtitle">The Wedding Ceremony Of</p>
+      <h1 class="script-hero">Mayur</h1>
+      <p class="hero-with-word">with</p>
+      <h1 class="script-hero">Rucha</h1>
+
+      <div class="hero-couple-portrait-wrap">
+        <img
+          class="hero-couple-portrait"
+          src="couple photo.png"
+          alt="Mayur and Rucha in traditional wedding attire"
+        />
+      </div>
+
+      <a href="#families" class="scroll-explore-cue" aria-label="Scroll to explore invitation">
+        <span>Scroll to Explore &darr;</span>
+      </a>
+    </section>
+
+    <!-- 2. TOGETHER WITH THEIR FAMILIES (DATE REMOVED) -->
+    <section class="float-section" id="families">
+      <p class="eyebrow">Together With Their Families</p>
+
+      <h2 class="script-gold-md">Mayur</h2>
+      <p class="parent-details">Son of Mr. Ashok Bhimrao More &amp; Mrs. Sindhu Ashok More</p>
+
+      <div class="gold-ampersand">&amp;</div>
+
+      <h2 class="script-gold-md">Rucha</h2>
+      <p class="parent-details">Daughter of Mr. Dilip Ukhaji Ingle &amp; Mrs. Nisha Dilip Ingle</p>
+
+      <p class="pleasure-line">
+        Request the pleasure of your company<br />
+        as they begin their journey together.
+      </p>
+
+      <div class="ornament-divider">
+        <span class="ornament-line"></span>
+        <svg class="lotus-icon" viewBox="0 0 64 34" aria-hidden="true">
+          <path d="M32 6 C27 14, 27 24, 32 28 C37 24, 37 14, 32 6 Z" />
+          <path d="M32 28 C23 25, 19 16, 22 10 C26 14, 29 21, 32 28 Z" />
+          <path d="M32 28 C41 25, 45 16, 42 10 C38 14, 35 21, 32 28 Z" />
+          <path d="M32 28 C18 28, 12 22, 12 16 C18 18, 25 22, 32 28 Z" />
+          <path d="M32 28 C46 28, 52 22, 52 16 C46 18, 39 22, 32 28 Z" />
+        </svg>
+        <span class="ornament-line"></span>
+      </div>
+
+      <p class="family-footer-note">With love, the More &amp; Ingle families</p>
+    </section>
+
+    <!-- 3. PHOTO COLLAGE (EXACT 4 NEWLY SHARED COUPLE PHOTOS) -->
+    <section class="float-section collage-section" id="collage">
+      <p class="eyebrow">Cherished Moments</p>
+
+      <div class="clothesline-wrapper">
+        <!-- Twine Strings & Tiny Gold Beads -->
+        <svg class="twine-overlay" viewBox="0 0 400 520" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M -10 18 Q 190 42 410 12" stroke="#8C6D46" stroke-width="1.6" fill="none" />
+          <path d="M -10 245 Q 200 272 410 238" stroke="#8C6D46" stroke-width="1.6" fill="none" />
+          <circle cx="95" cy="30" r="2.8" fill="#D4AF37" />
+          <circle cx="290" cy="24" r="2.8" fill="#D4AF37" />
+          <circle cx="150" cy="258" r="2.8" fill="#D4AF37" />
+          <circle cx="330" cy="248" r="2.8" fill="#D4AF37" />
+        </svg>
+
+        <div class="polaroid-grid">
+          <!-- Photo 1: Golden hour corridor in white outfits -->
+          <div class="polaroid-frame" id="polaroid-1" onclick="openLightbox(this)" role="button" tabindex="0" aria-label="Golden hour portrait">
+            <span class="clothespin-l"></span>
+            <span class="clothespin-r"></span>
+            <img
+              class="polaroid-photo"
+              id="img-p1"
+              src="1st.png"
+              alt="Mayur and Rucha in white outfits in golden hour corridor"
+            />
+            <p class="polaroid-note">Golden hour promises</p>
+          </div>
+
+          <!-- Photo 2: Garden path with red foliage -->
+          <div class="polaroid-frame" id="polaroid-2" onclick="openLightbox(this)" role="button" tabindex="0" aria-label="Garden path portrait">
+            <span class="clothespin-l"></span>
+            <span class="clothespin-r"></span>
+            <img
+              class="polaroid-photo"
+              id="img-p2"
+              src="2nd.png"
+              alt="Mayur and Rucha walking together on garden path"
+            />
+            <p class="polaroid-note">Laughter &amp; sunshine</p>
+          </div>
+
+          <!-- Photo 3: Black and white artistic lakeside photo -->
+          <div class="polaroid-frame" id="polaroid-3" onclick="openLightbox(this)" role="button" tabindex="0" aria-label="Monochrome lakeside portrait">
+            <span class="clothespin-l"></span>
+            <span class="clothespin-r"></span>
+            <img
+              class="polaroid-photo"
+              id="img-p3"
+              src="3rd.png"
+              alt="Mayur and Rucha monochrome lakeside portrait"
+            />
+            <p class="polaroid-note">Forever begins</p>
+          </div>
+
+          <!-- Photo 4: Green lawn wearing sunglasses and brown coats -->
+          <div class="polaroid-frame" id="polaroid-4" onclick="openLightbox(this)" role="button" tabindex="0" aria-label="Lawn walk portrait">
+            <span class="clothespin-l"></span>
+            <span class="clothespin-r"></span>
+            <img
+              class="polaroid-photo"
+              id="img-p4"
+              src="4th.png"
+              alt="Mayur and Rucha walking on green lawn"
+            />
+            <p class="polaroid-note">Every step together</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SAVE THE DATE & LIVE COUNTDOWN -->
+    <section class="float-section" id="save-the-date">
+      <p class="eyebrow">A Beautiful Beginning</p>
+      <h2 class="save-date-heading">Save the Date</h2>
+
+      <p class="january-label">JANUARY</p>
+      <div class="oversized-date-num">03</div>
+      <p class="sunday-year-row">SUNDAY &nbsp;|&nbsp; 2027</p>
+
+      <h3 class="forever-caption">Until our forever begins</h3>
+
+      <!-- Real-Time JavaScript Countdown to January 3, 2027, 11:30:00 IST -->
+      <div class="countdown-bar" aria-live="polite">
+        <div class="cd-unit">
+          <span class="cd-val" id="cd-days">21</span>
+          <span class="cd-lbl">Days</span>
+        </div>
+        <div class="cd-unit">
+          <span class="cd-val" id="cd-hours">12</span>
+          <span class="cd-lbl">Hours</span>
+        </div>
+        <div class="cd-unit">
+          <span class="cd-val" id="cd-mins">54</span>
+          <span class="cd-lbl">Minutes</span>
+        </div>
+        <div class="cd-unit">
+          <span class="cd-val" id="cd-secs">00</span>
+          <span class="cd-lbl">Seconds</span>
+        </div>
+      </div>
+
+      <div class="ornament-divider">
+        <span class="ornament-line"></span>
+        <svg class="lotus-icon" viewBox="0 0 64 34" aria-hidden="true">
+          <path d="M32 6 C27 14, 27 24, 32 28 C37 24, 37 14, 32 6 Z" />
+          <path d="M32 28 C23 25, 19 16, 22 10 C26 14, 29 21, 32 28 Z" />
+          <path d="M32 28 C41 25, 45 16, 42 10 C38 14, 35 21, 32 28 Z" />
+          <path d="M32 28 C18 28, 12 22, 12 16 C18 18, 25 22, 32 28 Z" />
+          <path d="M32 28 C46 28, 52 22, 52 16 C46 18, 39 22, 32 28 Z" />
+        </svg>
+        <span class="ornament-line"></span>
+      </div>
+
+      <p class="couple-date-stamp">Mayur &amp; Rucha &nbsp;&bull;&nbsp; 03 January 2027</p>
+    </section>
+
+    <!-- 5. CELEBRATIONS (HALDI & WEDDING) -->
+    <section class="float-section" id="celebrations">
+      <h2 class="cinzel-heading">Celebrations</h2>
+
+      <div class="ornament-divider">
+        <span class="ornament-line"></span>
+        <span style="color: var(--gold-primary); font-size: 13px;">&#10087;</span>
+        <span class="ornament-line"></span>
+      </div>
+
+      <div class="celebrations-grid">
+        <!-- Event 1: Haldi with Watercolor Marigold Accents -->
+        <div class="celebration-card">
+          <svg class="floral-tr" viewBox="0 0 100 100" aria-hidden="true">
+            <path d="M18 14 Q55 18 82 78" stroke="#8FA176" stroke-width="2" fill="none" />
+            <circle cx="46" cy="20" r="11" fill="#F6B93B" opacity="0.88" />
+            <circle cx="46" cy="20" r="6" fill="#E58E26" />
+            <circle cx="68" cy="34" r="13" fill="#FAD390" opacity="0.92" />
+            <circle cx="68" cy="34" r="8" fill="#F6B93B" />
+            <circle cx="80" cy="56" r="10" fill="#F6B93B" opacity="0.85" />
+            <ellipse cx="32" cy="14" rx="7" ry="3" transform="rotate(-18 32 14)" fill="#8FA176" />
+            <ellipse cx="86" cy="72" rx="7" ry="3" transform="rotate(65 86 72)" fill="#8FA176" />
+          </svg>
+          <svg class="floral-bl" viewBox="0 0 100 100" aria-hidden="true">
+            <path d="M18 14 Q55 18 82 78" stroke="#8FA176" stroke-width="2" fill="none" />
+            <circle cx="46" cy="20" r="11" fill="#F6B93B" opacity="0.88" />
+            <circle cx="46" cy="20" r="6" fill="#E58E26" />
+            <circle cx="68" cy="34" r="13" fill="#FAD390" opacity="0.92" />
+            <circle cx="68" cy="34" r="8" fill="#F6B93B" />
+            <circle cx="80" cy="56" r="10" fill="#F6B93B" opacity="0.85" />
+          </svg>
+
+          <h3 class="event-name-caps">HALDI</h3>
+          <p class="event-tagline-script">Turmeric &amp; Joy</p>
+          <p class="event-time-line">Sunday, 03 January 2027 &bull; 11:30 AM</p>
+          <p class="event-location-line">PASALKAR LAWNS, PUNE</p>
+        </div>
+
+        <div class="ornament-divider celebrations-mid-divider">
+          <span class="ornament-line"></span>
+          <span style="color: var(--gold-primary); font-size: 13px;">&#10087;</span>
+          <span class="ornament-line"></span>
+        </div>
+
+        <!-- Event 2: Wedding with White Rose & Eucalyptus Accents -->
+        <div class="celebration-card">
+          <svg class="floral-tr" viewBox="0 0 100 100" aria-hidden="true">
+            <path d="M20 14 Q58 20 82 76" stroke="#8C9E82" stroke-width="2" fill="none" />
+            <circle cx="48" cy="20" r="11" fill="#F5EFE2" stroke="#D8CBB3" stroke-width="1" />
+            <circle cx="48" cy="20" r="5" fill="#E6D8BE" />
+            <circle cx="70" cy="36" r="14" fill="#FCF9F2" stroke="#D8CBB3" stroke-width="1.2" />
+            <circle cx="70" cy="36" r="7" fill="#EAE0CC" />
+            <circle cx="81" cy="58" r="10" fill="#F5EFE2" stroke="#D8CBB3" stroke-width="1" />
+            <ellipse cx="33" cy="14" rx="7" ry="3.5" transform="rotate(-15 33 14)" fill="#8C9E82" />
+            <ellipse cx="86" cy="72" rx="7" ry="3.5" transform="rotate(65 86 72)" fill="#8C9E82" />
+          </svg>
+          <svg class="floral-bl" viewBox="0 0 100 100" aria-hidden="true">
+            <path d="M20 14 Q58 20 82 76" stroke="#8C9E82" stroke-width="2" fill="none" />
+            <circle cx="48" cy="20" r="11" fill="#F5EFE2" stroke="#D8CBB3" stroke-width="1" />
+            <circle cx="70" cy="36" r="14" fill="#FCF9F2" stroke="#D8CBB3" stroke-width="1.2" />
+            <circle cx="81" cy="58" r="10" fill="#F5EFE2" stroke="#D8CBB3" stroke-width="1" />
+          </svg>
+
+          <h3 class="event-name-caps">WEDDING</h3>
+          <p class="event-tagline-script">Vows &amp; Blessings</p>
+          <p class="event-time-line">Sunday, 03 January 2027 &bull; 6:00 PM</p>
+          <p class="event-location-line">PASALKAR LAWNS, PUNE</p>
+        </div>
+      </div>
+
+      <p class="family-footer-note">With love, the More &amp; Ingle families</p>
+    </section>
+
+    <!-- 6. VENUE — PASALKAR LAWNS -->
+    <section class="float-section" id="venue">
+      <p class="eyebrow">The Celebration</p>
+
+      <svg class="map-pin-svg" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 21s-7-6.2-7-11.5a7 7 0 1 1 14 0C19 14.8 12 21 12 21z" />
+        <circle cx="12" cy="9.5" r="2.5" />
+      </svg>
+
+      <h2 class="venue-name-display">Pasalkar Lawns</h2>
+      <p class="venue-city-display">Pune</p>
+      <p class="venue-region-display">Maharashtra, India</p>
+
+      <div class="ornament-divider">
+        <span class="ornament-line"></span>
+        <svg class="lotus-icon" viewBox="0 0 64 34" aria-hidden="true">
+          <path d="M32 6 C27 14, 27 24, 32 28 C37 24, 37 14, 32 6 Z" />
+          <path d="M32 28 C23 25, 19 16, 22 10 C26 14, 29 21, 32 28 Z" />
+          <path d="M32 28 C41 25, 45 16, 42 10 C38 14, 35 21, 32 28 Z" />
+          <path d="M32 28 C18 28, 12 22, 12 16 C18 18, 25 22, 32 28 Z" />
+          <path d="M32 28 C46 28, 52 22, 52 16 C46 18, 39 22, 32 28 Z" />
+        </svg>
+        <span class="ornament-line"></span>
+      </div>
+
+      <p class="timings-strip">HALDI &mdash; 11:30 AM &nbsp;&bull;&nbsp; WEDDING &mdash; 6:00 PM</p>
+
+      <a
+        href="https://maps.google.com/?q=Pasalkar+Lawns+Pune"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="gold-action-btn"
+      >
+        <span>Get Directions</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7 17L17 7M17 7H8M17 7V16" />
+        </svg>
+      </a>
+
+      <div class="ornament-divider" style="margin-top: 22px;">
+        <span class="ornament-line"></span>
+        <span style="color: var(--gold-primary); font-size: 13px;">&#10087;</span>
+        <span class="ornament-line"></span>
+      </div>
+
+      <p class="couple-date-stamp">Mayur &amp; Rucha &nbsp;&bull;&nbsp; 03 January 2027</p>
+    </section>
+
+    <!-- 7. CLOSING & SHARE (YOUR PRESENCE) -->
+    <section class="float-section" id="closing">
+      <svg class="lotus-icon-lg" viewBox="0 0 64 34" aria-hidden="true">
+        <path d="M32 5 C26 14, 26 24, 32 29 C38 24, 38 14, 32 5 Z" />
+        <path d="M32 29 C22 26, 18 16, 21 9 C26 14, 29 21, 32 29 Z" />
+        <path d="M32 29 C42 26, 46 16, 43 9 C38 14, 35 21, 32 29 Z" />
+        <path d="M32 29 C16 29, 10 22, 10 15 C17 17, 25 22, 32 29 Z" />
+        <path d="M32 29 C48 29, 54 22, 54 15 C47 17, 39 22, 32 29 Z" />
+      </svg>
+
+      <blockquote class="closing-blessing-quote">
+        Your presence will make our<br />
+        celebration even more special.
+      </blockquote>
+
+      <p class="eyebrow">With Love &amp; Blessings</p>
+      <h2 class="closing-couple-script">Mayur &amp; Rucha</h2>
+
+      <button type="button" class="gold-action-btn" id="share-invite-btn">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="18" cy="5" r="3" />
+          <circle cx="6" cy="12" r="3" />
+          <circle cx="18" cy="19" r="3" />
+          <line x1="8.6" y1="13.5" x2="15.4" y2="17.5" />
+          <line x1="15.4" y1="6.5" x2="8.6" y2="10.5" />
+        </svg>
+        <span>Share This Invitation</span>
+      </button>
+
+      <div class="ornament-divider" style="margin-top: 24px;">
+        <span class="ornament-line"></span>
+        <svg class="lotus-icon" viewBox="0 0 64 34" aria-hidden="true">
+          <path d="M32 6 C27 14, 27 24, 32 28 C37 24, 37 14, 32 6 Z" />
+          <path d="M32 28 C23 25, 19 16, 22 10 C26 14, 29 21, 32 28 Z" />
+          <path d="M32 28 C41 25, 45 16, 42 10 C38 14, 35 21, 32 28 Z" />
+          <path d="M32 28 C18 28, 12 22, 12 16 C18 18, 25 22, 32 28 Z" />
+          <path d="M32 28 C46 28, 52 22, 52 16 C46 18, 39 22, 32 28 Z" />
+        </svg>
+        <span class="ornament-line"></span>
+      </div>
+
+      <p class="numeric-wedding-date">03 &bull; 01 &bull; 2027</p>
+      <p class="family-footer-note">With love, the More &amp; Ingle families</p>
+    </section>
+
+  </main>
+
+  <!-- Full-Screen Lightbox Modal for Polaroid Photos -->
+  <div class="lightbox-backdrop" id="lightbox-modal" onclick="closeLightbox(event)">
+    <div class="lightbox-polaroid">
+      <button type="button" class="lightbox-close-btn" onclick="closeLightbox(event)" aria-label="Close photo">&times;</button>
+      <img id="lightbox-photo" src="" alt="Enlarged couple photograph" />
+      <p class="polaroid-note" id="lightbox-note" style="font-size: 24px; margin-top: 12px;"></p>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="share-toast" id="share-toast">Invitation link copied to clipboard!</div>
+
+  <script>
+    /* ========================================================================
+       1. SCROLL-REVEAL INTERSECTION OBSERVER (FADE & FLOAT UP)
+       ======================================================================== */
+    const revealSections = document.querySelectorAll('.float-section');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+
+    revealSections.forEach((section) => revealObserver.observe(section));
+
+    /* ========================================================================
+       2. LIVE COUNTDOWN TIMER TO JANUARY 3, 2027, 11:30 AM IST
+       ======================================================================== */
+    const weddingTimestamp = new Date('2027-01-03T11:30:00+05:30').getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = weddingTimestamp - now;
+
+      if (diff <= 0) {
+        document.getElementById('cd-days').textContent = '00';
+        document.getElementById('cd-hours').textContent = '00';
+        document.getElementById('cd-mins').textContent = '00';
+        document.getElementById('cd-secs').textContent = '00';
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / 1000 / 60) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    /* ========================================================================
+       3. POLAROID LIGHTBOX VIEWER
+       ======================================================================== */
+    function openLightbox(frameEl) {
+      const img = frameEl.querySelector('img');
+      const note = frameEl.querySelector('.polaroid-note');
+      const modal = document.getElementById('lightbox-modal');
+
+      document.getElementById('lightbox-photo').src = img.src;
+      document.getElementById('lightbox-note').textContent = note ? note.textContent : '';
+      modal.classList.add('active');
+    }
+
+    function closeLightbox(event) {
+      if (event.target.id === 'lightbox-modal' || event.target.classList.contains('lightbox-close-btn')) {
+        document.getElementById('lightbox-modal').classList.remove('active');
+      }
+    }
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        document.getElementById('lightbox-modal').classList.remove('active');
+      }
+    });
+
+    document.querySelectorAll('.polaroid-frame').forEach((frame) => {
+      frame.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          openLightbox(frame);
+        }
+      });
+    });
+
+    /* ========================================================================
+       4. WEB SHARE API WITH CLIPBOARD FALLBACK & TOAST NOTIFICATION
+       ======================================================================== */
+    function triggerToast(msg) {
+      const toast = document.getElementById('share-toast');
+      toast.textContent = msg;
+      toast.classList.add('visible');
+      setTimeout(() => toast.classList.remove('visible'), 3000);
+    }
+
+    document.getElementById('share-invite-btn').addEventListener('click', async () => {
+      const sharePayload = {
+        title: 'Mayur & Rucha — Digital Wedding Invitation',
+        text: 'You are cordially invited to the wedding celebration of Mayur & Rucha on Sunday, 03 January 2027 at Pasalkar Lawns, Pune.',
+        url: window.location.href
+      };
+
+      if (navigator.share) {
+        try {
+          await navigator.share(sharePayload);
+          return;
+        } catch (err) {
+          // User dismissed share sheet; fallback to clipboard copy
+        }
+      }
+
+      const helperInput = document.createElement('input');
+      helperInput.value = window.location.href;
+      document.body.appendChild(helperInput);
+      helperInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(helperInput);
+      triggerToast('Invitation link copied to share!');
+    });
+  </script>
+</body>
+</html>
