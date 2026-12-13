@@ -448,56 +448,72 @@ body {
 .celebrations-grid {
   display:flex;
   flex-direction:column;
-  gap:18px;
+  gap:12px;
 }
+
+/* Transparent celebration layout */
 
 .celebration-card {
   position:relative;
-  padding:22px 16px;
-  margin:10px auto;
-  border-radius:20px;
-  background:rgba(255,252,246,.88);
-  border:1px solid rgba(158,123,59,.26);
-  box-shadow:0 8px 22px rgba(43,40,36,.06);
+  padding:18px 10px;
+  margin:4px auto;
+  width:100%;
+  border-radius:0;
+  background:transparent;
+  border:none;
+  box-shadow:none;
   overflow:hidden;
 }
 
 .floral-tr,.floral-bl {
   position:absolute;
-  width:84px;
-  height:84px;
+  width:72px;
+  height:72px;
   pointer-events:none;
 }
 
-.floral-tr {top:-6px;right:-6px}
+.floral-tr {top:-2px;right:-2px}
 .floral-bl {bottom:-6px;left:-6px;transform:rotate(180deg)}
 
+/* Smaller celebration typography */
+
 .event-name-caps {
+  position:relative;
+  z-index:1;
   font-family:'Cinzel',serif;
-  font-size:24px;
+  font-size:19px;
   font-weight:600;
-  letter-spacing:2.5px;
+  letter-spacing:2px;
+  line-height:1.35;
   color:var(--gold);
 }
 
 .event-tagline-script {
+  position:relative;
+  z-index:1;
   font-family:'Great Vibes',cursive;
-  font-size:38px;
-  line-height:1.1;
-  margin-bottom:8px;
+  font-size:30px;
+  line-height:1.12;
+  margin:5px auto 10px;
+  max-width:330px;
 }
 
 .event-time-line {
-  font-size:17px;
+  position:relative;
+  z-index:1;
+  font-size:15px;
   font-weight:600;
-  margin-bottom:4px;
+  line-height:1.45;
+  margin-bottom:5px;
 }
 
 .event-location-line {
+  position:relative;
+  z-index:1;
   font-family:'Montserrat',sans-serif;
-  font-size:11px;
+  font-size:9px;
   font-weight:600;
-  letter-spacing:2px;
+  letter-spacing:1.8px;
   color:var(--muted);
   text-transform:uppercase;
 }
@@ -728,7 +744,19 @@ body {
     display:flex;
     flex-direction:column;
     justify-content:center;
-    padding:28px 20px;
+    padding:24px 12px;
+  }
+
+  .event-name-caps {
+    font-size:20px;
+  }
+
+  .event-tagline-script {
+    font-size:32px;
+  }
+
+  .event-time-line {
+    font-size:16px;
   }
 
   .celebrations-mid-divider {display:none}
