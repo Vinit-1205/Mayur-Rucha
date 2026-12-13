@@ -286,7 +286,7 @@ body {
 .clothesline-wrapper {
   position:relative;
   width:100%;
-  padding:18px 4px 12px;
+  padding:18px 4px 20px;
 }
 
 .twine-overlay {
@@ -321,8 +321,6 @@ body {
 
 .polaroid-frame:nth-child(1) {transform:rotate(-1.8deg)}
 .polaroid-frame:nth-child(2) {transform:rotate(1.7deg) translateY(22px)}
-.polaroid-frame:nth-child(3) {transform:rotate(1.3deg)}
-.polaroid-frame:nth-child(4) {transform:rotate(-1.6deg) translateY(20px)}
 
 .polaroid-frame:active {
   transform:scale(.98);
@@ -822,29 +820,14 @@ body {
 
   <div class="clothesline-wrapper">
 
-    <svg class="twine-overlay" viewBox="0 0 400 520" preserveAspectRatio="none">
+    <svg class="twine-overlay" viewBox="0 0 400 260" preserveAspectRatio="none">
       <path d="M-10 18 Q190 42 410 12"
-        stroke="#8C6D46" stroke-width="1.6" fill="none"/>
-      <path d="M-10 245 Q200 272 410 238"
         stroke="#8C6D46" stroke-width="1.6" fill="none"/>
       <circle cx="95" cy="30" r="2.8" fill="#D4AF37"/>
       <circle cx="290" cy="24" r="2.8" fill="#D4AF37"/>
-      <circle cx="150" cy="258" r="2.8" fill="#D4AF37"/>
-      <circle cx="330" cy="248" r="2.8" fill="#D4AF37"/>
     </svg>
 
     <div class="polaroid-grid">
-
-      <div class="polaroid-frame" tabindex="0" role="button"
-        aria-label="Open A Promise of Forever photo" onclick="openLightbox(this)">
-        <span class="clothespin-l"></span>
-        <span class="clothespin-r"></span>
-        <img class="polaroid-photo"
-          src="1st.png"
-          alt="Golden hour couple photograph"
-          loading="lazy" decoding="async">
-        <p class="polaroid-note">A Promise of Forever</p>
-      </div>
 
       <div class="polaroid-frame" tabindex="0" role="button"
         aria-label="Open Moments of Happiness photo" onclick="openLightbox(this)">
@@ -855,17 +838,6 @@ body {
           alt="Couple walking together"
           loading="lazy" decoding="async">
         <p class="polaroid-note">Moments of Happiness</p>
-      </div>
-
-      <div class="polaroid-frame" tabindex="0" role="button"
-        aria-label="Open Forever Starts Here photo" onclick="openLightbox(this)">
-        <span class="clothespin-l"></span>
-        <span class="clothespin-r"></span>
-        <img class="polaroid-photo"
-          src="3rd.png"
-          alt="Monochrome couple portrait"
-          loading="lazy" decoding="async">
-        <p class="polaroid-note">Forever Starts Here</p>
       </div>
 
       <div class="polaroid-frame" tabindex="0" role="button"
